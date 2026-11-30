@@ -214,6 +214,13 @@ table.download img.flag {
   align-items: stretch;
 }
 
+.screenshots-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  min-width: 0;
+}
+
 .screenshots figure {
   margin: 0;
   background: var(--odcl-card);
@@ -222,7 +229,8 @@ table.download img.flag {
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto;
+  min-width: 0;
 }
 
 .screenshots figcaption {
@@ -237,17 +245,37 @@ table.download img.flag {
   color: var(--odcl-blue);
 }
 
+.screenshots figure > a {
+  display: block;
+  min-height: 0;
+}
+
 .screenshots img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
+  height: auto;
   background: #f4f6fa;
 }
 
 @media (min-width: 720px) {
+  /* 1.25fr / 1fr keeps the tall Palette column close to the
+     stacked Studio + Modeless Dialog height at the 960px page width. */
   .screenshots {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .screenshots-palette {
+    grid-template-rows: auto 1fr;
+    height: 100%;
+  }
+
+  .screenshots-palette > a {
+    height: 100%;
+  }
+
+  .screenshots-palette img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 }
