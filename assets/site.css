@@ -259,7 +259,7 @@ table.download img.flag {
 
 @media (min-width: 720px) {
   /* 1.25fr / 1fr keeps the tall Palette column close to the
-     stacked Studio + Modeless Dialog height at the 960px page width. */
+     stacked Studio + Modal Dialog height at the 960px page width. */
   .screenshots {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
